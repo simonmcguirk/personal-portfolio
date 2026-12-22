@@ -45,7 +45,8 @@ inactive navigation links and footer text.
   browser tab session, including page navigation and refreshes. Store
   the override in session storage. A fresh independent tab follows the
   system until the visitor makes a manual selection.
-- Support keyboard selection with visible focus on the active control.
+- Support keyboard selection with a visible outline on the focused radio
+  segment, including immediately after arrow-key selection.
 - Maintain accessible contrast in both appearances.
 
 ## Typography

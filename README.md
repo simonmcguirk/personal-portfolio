@@ -112,7 +112,9 @@ colour schemes guard against automatic browser recolouring.
 
 The tests in `tests/navigation.spec.ts` verify page navigation and titles,
 active navigation links, responsive header alignment, mobile touch target
-sizes, keyboard interaction and navigation without JavaScript.
+sizes, keyboard interaction and navigation without JavaScript. Both
+Chromium and WebKit checks verify the visible appearance focus outline
+immediately after native arrow-key selection.
 
 The HTML report is generated in `playwright-report/`. Failure traces and
 screenshots are saved in `test-results/`. Both directories are ignored by
@@ -131,10 +133,8 @@ suite:
 - Navigate with a keyboard (Option+Tab for links with Safari's default
   macOS settings), activate the skip link and navigation links, and
   operate the appearance selector using Space and the arrow keys.
-  Check visible focus throughout. Playwright WebKit lost the distinct
-  focus outline immediately after native radio arrow-key selection in
-  local testing; focus, selection and keyboard entry remained functional.
-  Verify this behaviour in Safari as part of the accessibility review.
+  Confirm visible focus remains on the selected appearance after each
+  arrow key in installed Safari, in addition to the automated checks.
 - Inspect layouts with increased text size and browser zoom, and with
   reduced motion enabled. Review text and focus indicator contrast.
 - Test with a screen reader, including VoiceOver on Apple platforms.

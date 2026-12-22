@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 
 const pages = [
   { name: 'Home', path: '/index.html', heading: 'Simon McGuirk', title: 'Simon McGuirk | Native iOS Development' },
@@ -51,6 +51,18 @@ async function headerBounds(page: Page) {
 }
 
 type HeaderBounds = Awaited<ReturnType<typeof headerBounds>>;
+
+function focusOutline(label: Locator) {
+  return label.evaluate(element => {
+    const style = getComputedStyle(element);
+    return {
+      style: style.outlineStyle,
+      width: style.outlineWidth,
+      color: style.outlineColor,
+      offset: style.outlineOffset,
+    };
+  });
+}
 
 for (const appearance of ['light', 'dark'] as const) {
   for (const width of [280, 320, 390, 768, 1440]) {
@@ -151,30 +163,33 @@ test('keyboard users can skip navigation, activate links and select an appearanc
 
   const light = page.getByRole('radio', { name: 'Light', exact: true });
   const dark = page.getByRole('radio', { name: 'Dark', exact: true });
+  const lightLabel = page.getByTitle('Light appearance', { exact: true });
+  const darkLabel = page.getByTitle('Dark appearance', { exact: true });
   const aboutLink = page.getByRole('navigation', { name: 'Main navigation' })
     .getByRole('link', { name: 'About', exact: true });
   await aboutLink.focus();
   await page.keyboard.press(tabToLinks);
   await expect(light).toBeFocused();
-  await expect(page.getByTitle('Light appearance', { exact: true })).toHaveCSS('outline-style', 'solid');
+  await expect(lightLabel).toHaveCSS('outline-style', 'solid');
   await page.keyboard.press('Space');
   await expect.poll(() => page.evaluate(() => sessionStorage.getItem('appearance'))).toBe('light');
   await page.keyboard.press('ArrowRight');
+  expect(await focusOutline(darkLabel)).toEqual({
+    style: 'solid', width: '2px', color: 'rgb(244, 197, 66)', offset: '2px',
+  });
   await expect(dark).toBeFocused();
   await expect(dark).toBeChecked();
+  await expect(lightLabel).toHaveCSS('outline-style', 'none');
   await expect(page.locator('html')).toHaveAttribute('data-appearance', 'dark');
-
-  // Check the focus ring when keyboard traversal enters the selected Dark radio.
-  // WebKit's focus-visible state can be lost during native arrow-key selection.
-  await page.keyboard.press(reverseTabToLinks);
-  await expect(aboutLink).toBeFocused();
-  await page.keyboard.press(tabToLinks);
-  await expect(dark).toBeFocused();
-  await expect(page.getByTitle('Dark appearance', { exact: true })).toHaveCSS('outline-style', 'solid');
+  await expect.poll(() => page.evaluate(() => sessionStorage.getItem('appearance'))).toBe('dark');
 
   await page.keyboard.press('ArrowLeft');
+  expect(await focusOutline(lightLabel)).toEqual({
+    style: 'solid', width: '2px', color: 'rgb(148, 102, 0)', offset: '2px',
+  });
   await expect(light).toBeChecked();
   await expect(light).toBeFocused();
+  await expect(darkLabel).toHaveCSS('outline-style', 'none');
   await expect.poll(() => page.evaluate(() => sessionStorage.getItem('appearance'))).toBe('light');
 });
 

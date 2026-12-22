@@ -120,6 +120,30 @@ The HTML report is generated in `playwright-report/`. Failure traces and
 screenshots are saved in `test-results/`. Both directories are ignored by
 Git.
 
+## Continuous integration
+
+The [CI workflow](.github/workflows/ci.yml) runs the Playwright regression
+suite on GitHub Actions:
+
+- When a pull request targets `main`.
+- When changes are pushed to `main`.
+- When manually started through the Actions tab once the workflow is
+  available on the default branch.
+
+The workflow uses an Ubuntu runner with Node.js 26, installs the locked
+dependencies with `npm ci`, and installs Chromium and WebKit with their
+required system dependencies. It runs `npm test -- --workers=1` to execute
+the full suite with a single worker for consistent CI resource usage.
+Any failing test causes the CI job to fail.
+
+The `playwright-report` artefact is uploaded after the test run, including
+on test failure, and retained for 30 days. Download and extract it from
+the workflow run's artefacts, then open `index.html` or pass the extracted
+directory to `npm run test:report -- <report-directory>`.
+
+The workflow uses read-only repository permissions and performs no
+deployment.
+
 ## Manual verification
 
 Before a release, complete the following checks alongside the automated

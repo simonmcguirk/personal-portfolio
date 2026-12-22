@@ -2,29 +2,23 @@
 
 ## Overview
 
-My personal portfolio website, which will evolve to include
-a technical blog where I share my projects, experiences and
-ongoing development as a software and test engineer.
+My personal portfolio and future technical journal,
+focused on native iOS development, Swift, SwiftUI and
+my journey towards becoming an Apple platform engineer.
 
-The website is also a practical learning project, allowing
-me to develop my software engineering, test automation
-and development practices while documenting my progress
-and exploring my interest in native iOS development.
+The website will showcase my applications, personal
+projects, technical articles and experiences as I
+develop my skills and explore the Apple ecosystem.
 
 ## Project Objectives
 
-- Build a professional, responsive and accessible portfolio
-  website and technical blog.
-- Showcase personal software projects and document my
-  ongoing development as an engineer.
-- Develop practical skills in software development,
-  test engineering and automation.
-- Establish effective version control, code review and
-  continuous integration practices.
-- Learn to use AI-assisted development tools effectively
-  and responsibly.
-- Maintain a clean, understandable and maintainable
-  codebase.
+- Establish a professional online presence focused
+  on native iOS development.
+- Showcase personal applications and software projects.
+- Share technical articles, discoveries and lessons learned.
+- Build a responsive, accessible and maintainable website.
+- Establish a straightforward development, testing
+  and deployment workflow.
 
 ## Technology Stack
 

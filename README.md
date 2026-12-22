@@ -141,8 +141,40 @@ on test failure, and retained for 30 days. Download and extract it from
 the workflow run's artefacts, then open `index.html` or pass the extracted
 directory to `npm run test:report -- <report-directory>`.
 
-The workflow uses read-only repository permissions and performs no
-deployment.
+The workflow uses read-only repository permissions.
+
+## Deployment to Azure Static Web Apps
+
+The website uses the existing Free-plan Azure Static Web Apps resource
+`simonmcguirk-portfolio` in resource group `rg-personal-portfolio`, in
+East US 2. Its deployment source is Other.
+
+Production deployment runs automatically after the Playwright job
+succeeds on a push to `main`. Pull requests, feature branches and manual
+workflow runs perform testing only.
+
+The deployment job checks out the tested commit and prepares a fresh
+`deployment/` directory on the GitHub Actions runner with these files.
+
+- `index.html`, `journal.html`, `projects.html` and `about.html`
+- `css/styles.css`
+- `js/appearance.js`
+
+The official Azure Static Web Apps action uploads that directory
+directly. Frontend and API builds are skipped. Tests, documentation,
+development dependencies, manifests and repository configuration stay
+outside the deployment directory. Add new production assets to the
+explicit copy step when introducing them.
+
+The action authenticates against the provisioned Azure resource using the
+existing repository secret `AZURE_STATIC_WEB_APPS_API_TOKEN`. Manage the
+token through GitHub Actions secrets.
+
+After an approved production push, check the deployment job in the
+GitHub Actions run. Use the Azure-generated URL shown in the deployment
+output or the resource's Overview page to verify Home, Journal, Projects
+and About. Check navigation between them, responsive layouts and
+appearance switching and persistence using the manual checks below.
 
 ## Manual verification
 

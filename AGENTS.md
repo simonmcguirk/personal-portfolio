@@ -24,10 +24,31 @@ ongoing development as an Apple platform engineer.
 - Keep code readable and consistent.
 - Do not introduce frameworks without prior agreement.
 
+## Technology Stack and Development
+
+- Keep the production site static, using semantic HTML, CSS and vanilla
+  JavaScript.
+- Use Node.js and npm for development-only tooling, `http-server` for
+  local previews and Playwright Test with TypeScript as the maintained
+  automated testing stack.
+- Run `npm ci` to install dependencies from the lockfile and
+  `npx playwright install chromium webkit` to install test browsers.
+- Use `npm start` for the local preview, `npm test` for the managed
+  browser test suite and `npm run test:report` to view the HTML report.
+- Keep dependency manifests and the npm lockfile in version control.
+  Exclude installed dependencies, browser binaries and generated test
+  artefacts.
+
 ## Testing
 
 - Consider testability when implementing features.
-- Recommend appropriate testing based on risk.
+- Use Playwright's built-in fixtures, accessible locators and assertions.
+  Prefer direct tests without page-object layers or fixed waits.
+- Preserve regression coverage for appearance, session persistence,
+  navigation, responsive layout and keyboard interaction. Run the suite
+  in Chromium and WebKit.
+- Retain manual Safari Adaptive Dark Mode, physical-device and
+  accessibility checks alongside automated coverage.
 - Verify changes before reporting completion.
 - Clearly communicate what has and has not been tested.
 

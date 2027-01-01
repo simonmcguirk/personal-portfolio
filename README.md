@@ -5,8 +5,9 @@ development with Swift and SwiftUI. I'm a test automation engineer
 working towards becoming an accomplished iOS software engineer.
 
 The site includes four pages: Home, Journal, Projects and About.
-Projects and Journal will feature applications and articles as they
-become ready to publish.
+The Journal opens with *A New Chapter in iOS Development*, dated
+1 January 2027. Projects will feature applications as they become
+ready to publish.
 
 ## Technology stack
 

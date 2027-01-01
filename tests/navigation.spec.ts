@@ -1,7 +1,7 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
 
 const pages = [
-  { name: 'Home', path: '/index.html', heading: 'Simon McGuirk', title: 'Simon McGuirk | Software Engineering' },
+  { name: 'Home', path: '/index.html', heading: 'Simon McGuirk', title: 'Simon McGuirk | iOS Development' },
   { name: 'Journal', path: '/journal.html', heading: 'Journal', title: 'Journal | Simon McGuirk' },
   { name: 'Projects', path: '/projects.html', heading: 'Projects', title: 'Projects | Simon McGuirk' },
   { name: 'About', path: '/about.html', heading: 'About', title: 'About | Simon McGuirk' },

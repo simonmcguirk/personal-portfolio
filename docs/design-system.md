@@ -4,7 +4,7 @@
 
 The website should have a clean, sophisticated,
 Apple-inspired appearance that reflects a passion for
-native iOS development and attention to detail.
+accessible software and attention to detail.
 
 - Minimalist visual design.
 - Generous whitespace.

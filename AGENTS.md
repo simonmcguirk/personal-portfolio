@@ -3,8 +3,9 @@
 ## Project Purpose
 
 simonmcguirk.com is a personal portfolio and technical journal
-focused on native iOS development, Swift, SwiftUI and my
-ongoing development as an Apple platform engineer.
+focused on software engineering and continuous learning,
+including C#, .NET, web development and native iOS development
+with Swift and SwiftUI.
 
 ## Working Approach
 

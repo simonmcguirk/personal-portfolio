@@ -29,7 +29,7 @@ const pages = [
   { name: 'Home', path: '/index.html', heading: 'Simon McGuirk', mainCount: 1, supportingCount: 2 },
   { name: 'Journal', path: '/journal.html', heading: 'Journal', mainCount: 0, supportingCount: 1 },
   { name: 'Projects', path: '/projects.html', heading: 'Projects', mainCount: 0, supportingCount: 1 },
-  { name: 'About', path: '/about.html', heading: 'About', mainCount: 3, supportingCount: 0 },
+  { name: 'About', path: '/about.html', heading: 'About', mainCount: 5, supportingCount: 0 },
 ] as const;
 
 const [home, journal, projects, about] = pages;

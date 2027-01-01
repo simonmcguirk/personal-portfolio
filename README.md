@@ -1,8 +1,8 @@
 # simonmcguirk.com
 
-My personal portfolio and technical journal, focused on software
-engineering and continuous learning. I'm developing my skills in C#,
-.NET, web development and native iOS development with Swift and SwiftUI.
+My personal portfolio and technical journal focus on native iOS
+development with Swift and SwiftUI. I'm a test automation engineer
+working towards becoming an accomplished iOS software engineer.
 
 The site includes four pages: Home, Journal, Projects and About.
 Projects and Journal will feature applications and articles as they
